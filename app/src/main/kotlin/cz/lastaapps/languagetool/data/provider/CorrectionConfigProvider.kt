@@ -12,6 +12,5 @@ internal interface CorrectionConfigProvider {
 internal class CorrectionConfigProviderImpl(
     private val preferences: AppPreferences,
 ) : CorrectionConfigProvider {
-    override suspend fun getCorrectionConfig(): CorrectionConfig =
-        preferences.getCorrectionConfig().first()
+    override suspend fun getCorrectionConfig(): CorrectionConfig = preferences.getCorrectionConfig().first()
 }

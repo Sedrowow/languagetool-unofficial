@@ -94,9 +94,10 @@ internal fun TextCorrectionField(
                 onCursor(newTextFieldValueState.selection.start)
             },
             enabled = progress != CheckProgress.Processing,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
         )
 
         SupportingText(
@@ -120,10 +121,11 @@ internal fun TextCorrectionField(
         .animateFloat(
             initialValue = .6f,
             targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(1000, easing = LinearEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
+            animationSpec =
+                infiniteRepeatable(
+                    animation = tween(1000, easing = LinearEasing),
+                    repeatMode = RepeatMode.Reverse,
+                ),
             label = "TextField alpha",
         )
 
@@ -138,26 +140,29 @@ internal fun TextCorrectionField(
         },
         supportingText = {},
         shape = MaterialTheme.shapes.extraLarge,
-        colors = TextFieldDefaults.colors(
-            disabledIndicatorColor = Color.Transparent,
-            errorIndicatorColor = Color.Transparent,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-        ),
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.Sentences,
-            autoCorrect = false,
-            keyboardType = KeyboardType.Text,
-            imeAction = ImeAction.None,
-        ),
-        modifier = modifier
-            .alpha(
-                if (enabled) {
-                    1f
-                } else {
-                    alpha
-                },
+        colors =
+            TextFieldDefaults.colors(
+                disabledIndicatorColor = Color.Transparent,
+                errorIndicatorColor = Color.Transparent,
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
             ),
+        keyboardOptions =
+            KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                autoCorrect = false,
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.None,
+            ),
+        modifier =
+            modifier
+                .alpha(
+                    if (enabled) {
+                        1f
+                    } else {
+                        alpha
+                    },
+                ),
     )
 }
 
@@ -192,15 +197,16 @@ private fun SupportingText(
             }
 
             Crossfade(
-                targetState = stringResource(
-                    id = R.string.label_validation_summary,
-                    errors,
-                    if (isClean) {
-                        R.string.label_validated
-                    } else {
-                        R.string.label_dirty
-                    }.let { stringResource(id = it) },
-                ),
+                targetState =
+                    stringResource(
+                        id = R.string.label_validation_summary,
+                        errors,
+                        if (isClean) {
+                            R.string.label_validated
+                        } else {
+                            R.string.label_dirty
+                        }.let { stringResource(id = it) },
+                    ),
                 label = "validity_text",
             ) { text ->
                 Text(text = text)
@@ -209,11 +215,12 @@ private fun SupportingText(
 
         Text(
             "$chars/$charLimit",
-            color = if (chars > charLimit) {
-                MaterialTheme.colorScheme.error
-            } else {
-                Color.Unspecified
-            },
+            color =
+                if (chars > charLimit) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    Color.Unspecified
+                },
         )
     }
 }

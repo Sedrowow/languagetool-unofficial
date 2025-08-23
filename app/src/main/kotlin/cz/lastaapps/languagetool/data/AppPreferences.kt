@@ -15,23 +15,27 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 internal interface AppPreferences {
     fun getPicky(): Flow<Boolean>
+
     suspend fun setPicky(value: Boolean)
 
     fun getLanguage(): Flow<LanguageStoreModel?>
+
     suspend fun setLanguage(value: LanguageStoreModel?)
 
     fun getUsername(): Flow<String?>
+
     suspend fun setUsername(value: String)
 
     fun getApiKey(): Flow<String?>
+
     suspend fun setApiKey(value: String)
 
     fun getApiUrl(): Flow<String?>
+
     suspend fun setApiUrl(value: String)
 }
 
@@ -43,65 +47,74 @@ internal class AppPreferencesImpl(
         get() = store.data
     private val json = Json
 
-    private suspend fun edit(
-        transform: suspend (MutablePreferences) -> Unit
-    ) = store.edit(transform).let { }
+    private suspend fun edit(transform: suspend (MutablePreferences) -> Unit) = store.edit(transform).let { }
 
     override fun getPicky(): Flow<Boolean> =
-        data.map { it[KEY_PICKY] }.map { it == "picky" }
+        data
+            .map { it[KEY_PICKY] }
+            .map { it == "picky" }
             .distinctUntilChanged()
 
-    override suspend fun setPicky(value: Boolean) = edit {
-        it[KEY_PICKY] = if (value) {
-            "picky"
-        } else {
-            "default"
+    override suspend fun setPicky(value: Boolean) =
+        edit {
+            it[KEY_PICKY] =
+                if (value) {
+                    "picky"
+                } else {
+                    "default"
+                }
         }
-    }
 
     override fun getLanguage(): Flow<LanguageStoreModel?> =
-        data.map { it[KEY_LANGUAGE] }
+        data
+            .map { it[KEY_LANGUAGE] }
             .map {
                 it?.let {
                     json.decodeFromString<LanguageStoreModel?>(it)
                 }
-            }
-            .distinctUntilChanged()
+            }.distinctUntilChanged()
 
-    override suspend fun setLanguage(value: LanguageStoreModel?) = edit {
-        value?.let { value ->
-            it[KEY_LANGUAGE] = Json.encodeToString(value)
-        } ?: run {
-            it.remove(KEY_LANGUAGE)
+    override suspend fun setLanguage(value: LanguageStoreModel?) =
+        edit {
+            value?.let { value ->
+                it[KEY_LANGUAGE] = Json.encodeToString(value)
+            } ?: run {
+                it.remove(KEY_LANGUAGE)
+            }
         }
-    }
 
     override fun getUsername(): Flow<String?> =
-        data.map { it[KEY_USERNAME] }
+        data
+            .map { it[KEY_USERNAME] }
             .map { it?.takeIfNotBlank() }
             .distinctUntilChanged()
 
-    override suspend fun setUsername(value: String) = edit {
-        it[KEY_USERNAME] = value
-    }
+    override suspend fun setUsername(value: String) =
+        edit {
+            it[KEY_USERNAME] = value
+        }
 
     override fun getApiKey(): Flow<String?> =
-        data.map { it[KEY_API_KEY] }
+        data
+            .map { it[KEY_API_KEY] }
             .map { it?.takeIfNotBlank() }
             .distinctUntilChanged()
 
-    override suspend fun setApiKey(value: String) = edit {
-        it[KEY_API_KEY] = value
-    }
+    override suspend fun setApiKey(value: String) =
+        edit {
+            it[KEY_API_KEY] = value
+        }
 
     override fun getApiUrl(): Flow<String?> =
-        data.map { it[KEY_API_URL] }
+        data
+            .map { it[KEY_API_URL] }
             .map { it?.takeIfNotBlank() }
             .distinctUntilChanged()
 
-    override suspend fun setApiUrl(value: String) = edit {
-        it[KEY_API_URL] = value
-    }
+    override suspend fun setApiUrl(value: String) =
+        edit {
+            it[KEY_API_URL] = value
+        }
 
     companion object {
         private const val STORE_NAME = "app_preferences"
@@ -133,4 +146,3 @@ internal fun AppPreferences.getApiCredentials(): Flow<ApiCredentials?> =
             )
         }
     }.distinctUntilChanged()
-

@@ -24,7 +24,7 @@ internal fun SpellcheckDialog(
     context: Context = LocalContext.current,
 ) {
     Column(
-        modifier = modifier.verticalScroll(rememberScrollState())
+        modifier = modifier.verticalScroll(rememberScrollState()),
     ) {
         Text(
             text = stringResource(id = R.string.spellcheck_title),

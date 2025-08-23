@@ -10,9 +10,7 @@ import androidx.compose.ui.Modifier
 import cz.lastaapps.languagetool.ui.theme.PaddingTokens
 
 @Composable
-internal fun SettingsDest(
-    viewModel: SettingsViewModel,
-) {
+internal fun SettingsDest(viewModel: SettingsViewModel) {
     val state by viewModel.flowState
 
     LaunchedEffect(Unit) {
@@ -25,10 +23,11 @@ internal fun SettingsDest(
             onSaveApiUrl = viewModel::saveApiUrl,
             credentialsState = state.credentials,
             onSaveCredentials = viewModel::saveCredentials,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(PaddingTokens.More.Screen),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(PaddingTokens.More.Screen),
         )
     }
 }

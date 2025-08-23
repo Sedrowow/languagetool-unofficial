@@ -10,14 +10,16 @@ internal data class LanguageStoreModel(
     val longCode: String,
 )
 
-internal fun LanguageStoreModel.toDomain() = Language(
-    name = name,
-    code = code,
-    longCode = longCode,
-)
+internal fun LanguageStoreModel.toDomain() =
+    Language(
+        name = name,
+        code = code,
+        longCode = longCode,
+    )
 
-internal fun Language.toPref() = LanguageStoreModel(
-    name = name,
-    code = code,
-    longCode = longCode,
-)
+internal fun Language.toPref() =
+    LanguageStoreModel(
+        name = name,
+        code = code,
+        longCode = longCode,
+    )

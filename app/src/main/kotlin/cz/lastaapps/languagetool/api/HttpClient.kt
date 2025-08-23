@@ -10,25 +10,25 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalSerializationApi::class)
-internal fun createHttpClient() = HttpClient {
+internal fun createHttpClient() =
+    HttpClient {
+        install(HttpTimeout) {
+            requestTimeoutMillis = 60_000
+        }
 
-    install(HttpTimeout) {
-        requestTimeoutMillis = 60_000
-    }
+        install(ContentNegotiation) {
+            this.json(
+                Json {
+                    ignoreUnknownKeys = true
+                    explicitNulls = true
+                    prettyPrint = true
+                },
+            )
+        }
+        install(Logging) {
+            level = LogLevel.ALL
+        }
 
-    install(ContentNegotiation) {
-        this.json(
-            Json {
-                ignoreUnknownKeys = true
-                explicitNulls = true
-                prettyPrint = true
-            },
-        )
+        followRedirects = true
+        expectSuccess = true
     }
-    install(Logging) {
-        level = LogLevel.ALL
-    }
-
-    followRedirects = true
-    expectSuccess = true
-}

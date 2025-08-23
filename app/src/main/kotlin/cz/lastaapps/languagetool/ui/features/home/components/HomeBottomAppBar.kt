@@ -47,9 +47,10 @@ fun HomeBottomAppBar(
         modifier = modifier,
     ) {
         Row(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButtonTooltip(
@@ -95,10 +96,11 @@ fun HomeBottomAppBar(
                         val barProgress by animateFloatAsState(
                             targetValue = target,
                             label = "Rate Limit",
-                            animationSpec = tween(
-                                durationMillis = progress.duration.inWholeMilliseconds.toInt(),
-                                easing = LinearEasing,
-                            )
+                            animationSpec =
+                                tween(
+                                    durationMillis = progress.duration.inWholeMilliseconds.toInt(),
+                                    easing = LinearEasing,
+                                ),
                         )
                         LaunchedEffect(Unit) { target = 0f }
                         CircularProgressIndicator(barProgress)

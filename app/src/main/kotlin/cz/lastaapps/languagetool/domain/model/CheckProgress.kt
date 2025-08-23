@@ -4,7 +4,11 @@ import kotlin.time.Duration
 
 sealed interface CheckProgress {
     @JvmInline
-    value class RateLimit(val duration: Duration) : CheckProgress
+    value class RateLimit(
+        val duration: Duration,
+    ) : CheckProgress
+
     object Ready : CheckProgress
+
     object Processing : CheckProgress
 }

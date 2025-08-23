@@ -42,10 +42,11 @@ fun HomeScreenScaffold(
         bottomBar = appBar,
     ) { paddingValues ->
         Column(
-            modifier = Modifier
-                .padding(paddingValues)
-                .padding(PaddingTokens.More.Screen)
-                .fillMaxSize(),
+            modifier =
+                Modifier
+                    .padding(paddingValues)
+                    .padding(PaddingTokens.More.Screen)
+                    .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(PaddingTokens.Medium),
         ) {
             Title(
@@ -88,13 +89,13 @@ private fun Title(
                 Text(
                     text = stringResource(id = R.string.title_app_subtitle),
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(
-                        vertical = PaddingTokens.Tiny,
-                        horizontal = PaddingTokens.Small,
-                    )
+                    modifier =
+                        Modifier.padding(
+                            vertical = PaddingTokens.Tiny,
+                            horizontal = PaddingTokens.Small,
+                        ),
                 )
             }
-
         }
     } else {
         Row(
@@ -111,13 +112,13 @@ private fun Title(
                 Text(
                     text = stringResource(id = R.string.title_app_subtitle),
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(
-                        vertical = PaddingTokens.Tiny,
-                        horizontal = PaddingTokens.Small,
-                    )
+                    modifier =
+                        Modifier.padding(
+                            vertical = PaddingTokens.Tiny,
+                            horizontal = PaddingTokens.Small,
+                        ),
                 )
             }
-
         }
     }
 }

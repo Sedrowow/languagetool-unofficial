@@ -9,3 +9,8 @@
 /vcs.xml
 /workspace.xml
 /inspectionProfiles/Project_Default.xml
+/deploymentTargetSelector.xml
+/AndroidProjectSystem.xml
+/runConfigurations.xml
+/ktlint-plugin.xml
+/appInsightsSettings.xml

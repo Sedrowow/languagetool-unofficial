@@ -10,6 +10,5 @@ internal interface UrlProvider {
 internal class UrlProviderImpl(
     private val preferences: AppPreferences,
 ) : UrlProvider {
-    override suspend fun provideUrl(): String =
-        preferences.getApiUrl().first() ?: "https://api.languagetool.org"
+    override suspend fun provideUrl(): String = preferences.getApiUrl().first() ?: "https://api.languagetool.org"
 }

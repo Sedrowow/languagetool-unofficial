@@ -17,9 +17,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 @Composable
-internal fun HelpDialogContent(
-    modifier: Modifier = Modifier,
-) {
+internal fun HelpDialogContent(modifier: Modifier = Modifier) {
     val items = getStrings()
     LazyColumn(
         modifier = modifier,

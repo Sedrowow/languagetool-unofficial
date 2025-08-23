@@ -11,6 +11,7 @@ import kotlinx.collections.immutable.toImmutableList
 
 internal interface LangToolRepository {
     suspend fun correctText(text: String): Outcome<MatchedText>
+
     suspend fun getLanguages(): Outcome<ImmutableList<Language>>
 }
 
@@ -19,7 +20,8 @@ internal class LangToolRepositoryImpl(
     private val correctionConfigProvider: CorrectionConfigProvider,
 ) : LangToolRepository {
     override suspend fun correctText(text: String): Outcome<MatchedText> =
-        api.correct(text, correctionConfigProvider.getCorrectionConfig())
+        api
+            .correct(text, correctionConfigProvider.getCorrectionConfig())
             .map { it.toDomain(text) }
 
     override suspend fun getLanguages(): Outcome<ImmutableList<Language>> =

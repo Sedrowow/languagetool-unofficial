@@ -42,14 +42,14 @@ internal data class DetectedLanguageDto(
     val code: String,
 )
 
-internal fun CorrectionDto.toDomain(
-    text: String,
-) = MatchedText(
-    text = text,
-    errors = (matches + hiddenMatches)
-        .sortedBy { it.offset }
-        .mapIndexed { index, it -> it.toDomain(index, text) }
-        .toPersistentList(),
-    isComplete = (this.warnings?.incompleteResults ?: true).some(),
-    isTouched = false,
-)
+internal fun CorrectionDto.toDomain(text: String) =
+    MatchedText(
+        text = text,
+        errors =
+            (matches + hiddenMatches)
+                .sortedBy { it.offset }
+                .mapIndexed { index, it -> it.toDomain(index, text) }
+                .toPersistentList(),
+        isComplete = (this.warnings?.incompleteResults ?: true).some(),
+        isTouched = false,
+    )

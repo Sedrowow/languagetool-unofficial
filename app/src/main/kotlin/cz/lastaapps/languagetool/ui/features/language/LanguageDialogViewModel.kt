@@ -16,26 +16,31 @@ internal class LanguageDialogViewModel(
     private val repo: LangToolRepository,
     private val preferences: AppPreferences,
 ) : StateViewModel<LanguageState>(LanguageState()) {
-
-    fun onAppear() = launchOnlyOnce {
-        withLoading({
-            copy(isLoading = it)
-        }) {
-            when (val res = repo.getLanguages()) {
-                is Either.Right -> updateState { copy(languageList = res.value) }
-                is Either.Left -> updateState { copy(error = res.value) }
+    fun onAppear() =
+        launchOnlyOnce {
+            withLoading(
+                {
+                    copy(isLoading = it)
+                },
+            ) {
+                when (val res = repo.getLanguages()) {
+                    is Either.Right -> updateState { copy(languageList = res.value) }
+                    is Either.Left -> updateState { copy(error = res.value) }
+                }
             }
         }
-    }
 
-    fun onLanguageSelected(lang: Language?) = launchVM {
-        withLoading({
-            copy(isLoading = it)
-        }) {
-            preferences.setLanguage(lang?.toPref())
+    fun onLanguageSelected(lang: Language?) =
+        launchVM {
+            withLoading(
+                {
+                    copy(isLoading = it)
+                },
+            ) {
+                preferences.setLanguage(lang?.toPref())
+            }
+            updateState { copy(canLeave = true) }
         }
-        updateState { copy(canLeave = true) }
-    }
 }
 
 internal data class LanguageState(

@@ -1,22 +1,28 @@
 @file:Suppress("UnstableApiUsage")
 
-@Suppress("DSL_SCOPE_VIOLATION") // TODO: Remove once KTIJ-19369 is fixed
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.aboutLibraries)
     alias(libs.plugins.ktlint)
 }
 
+val javaVersionCode =
+    libs.versions.java.jvmTarget
+        .get()
+        .toInt()
+val javaVersion = JavaVersion.toVersion(javaVersionCode)
+
 android {
     namespace = "cz.lastaapps.languagetool"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "cz.lastaapps.languagetool"
         minSdk = 21
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -44,18 +50,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-    kotlinOptions {
-        jvmTarget = "11"
-        freeCompilerArgs += listOf("-Xcontext-receivers")
-    }
-    buildFeatures {
-        compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.compose.compiler.get()
+        sourceCompatibility = javaVersion
+        targetCompatibility = javaVersion
     }
     packaging {
         resources {
@@ -66,6 +62,45 @@ android {
         unitTests.all {
             it.useJUnitPlatform()
         }
+    }
+}
+
+private typealias KV = org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+kotlin {
+    compilerOptions {
+        languageVersion.set(
+            KV.fromVersion(
+                libs.versions.kotlin.language
+                    .get(),
+            ),
+        )
+        apiVersion.set(
+            KV.fromVersion(
+                libs.versions.kotlin.api
+                    .get(),
+            ),
+        )
+
+        freeCompilerArgs.addAll(
+            listOf(
+                "-opt-in=kotlin.ExperimentalStdlibApi",
+                "-opt-in=kotlin.time.ExperimentalTime",
+                "-Xwhen-guards",
+                "-Xcontext-parameters",
+                "-Xcontext-sensitive-resolution",
+                "-Xannotation-target-all",
+                "-Xnested-type-aliases",
+                "-Xannotation-default-target=param-property",
+            ),
+        )
+    }
+}
+
+java {
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(javaVersionCode))
     }
 }
 
@@ -88,7 +123,6 @@ dependencies {
     implementation(libs.androidx.core)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.datastore)
-    implementation(libs.androidx.emoji2.bundled)
     implementation(libs.androidx.emoji2.core)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.navigation.ui)
@@ -103,4 +137,15 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     testImplementation(libs.kotest.runner)
     testImplementation(libs.kotest.assertions)
+}
+
+// Ktlint
+ktlint {
+    verbose.set(true)
+    version.set(libs.versions.ktlintJar.get())
+    enableExperimentalRules.set(true)
+}
+
+dependencies {
+    "ktlintRuleset"(libs.ktlint.compose.rules)
 }

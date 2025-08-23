@@ -1,6 +1,9 @@
 package cz.lastaapps.languagetool.ui.theme
 
 import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -10,9 +13,8 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import cz.lastaapps.languagetool.ui.theme.generated.DarkColors
 import cz.lastaapps.languagetool.ui.theme.generated.LightColors
 
@@ -20,42 +22,46 @@ import cz.lastaapps.languagetool.ui.theme.generated.LightColors
 fun AppTheme(
     isDarkMode: Boolean = isSystemInDarkTheme(),
     useDynamic: Boolean = false,
-    colorSystemBars: Boolean = false,
+    activityForStatusBar: ComponentActivity? = null,
     content: @Composable () -> Unit,
 ) {
     val isLightMode = !isDarkMode
 
-    val colorScheme = if (useDynamic) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (isLightMode) {
-                dynamicLightColorScheme(LocalContext.current)
+    val colorScheme =
+        if (useDynamic) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (isLightMode) {
+                    dynamicLightColorScheme(LocalContext.current)
+                } else {
+                    dynamicDarkColorScheme(LocalContext.current)
+                }
             } else {
-                dynamicDarkColorScheme(LocalContext.current)
+                error("You fucked up")
             }
         } else {
-            error("You fucked up")
-        }
-    } else {
-        if (isLightMode) {
-            LightColors
-        } else {
-            DarkColors
-        }
-    }.animated()
+            if (isLightMode) {
+                LightColors
+            } else {
+                DarkColors
+            }
+        }.animated()
 
-    if (colorSystemBars) {
-        val systemUiController = rememberSystemUiController()
-
-        SideEffect {
-            systemUiController.setStatusBarColor(
-                color = colorScheme.background,
-                darkIcons = isLightMode,
-            )
-            systemUiController.setNavigationBarColor(
-                color = colorScheme.surfaceVariant,
-                darkIcons = isLightMode,
-            )
-        }
+    val lightScrim = android.graphics.Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+    val darkScrim = android.graphics.Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+    DisposableEffect(isDarkMode) {
+        activityForStatusBar?.enableEdgeToEdge(
+            statusBarStyle =
+                SystemBarStyle.auto(
+                    android.graphics.Color.TRANSPARENT,
+                    android.graphics.Color.TRANSPARENT,
+                ) { isDarkMode },
+            navigationBarStyle =
+                SystemBarStyle.auto(
+                    lightScrim,
+                    darkScrim,
+                ) { isDarkMode },
+        )
+        onDispose {}
     }
 
     MaterialTheme(
@@ -69,8 +75,8 @@ fun AppTheme(
 
 @Suppress("AnimateAsStateLabel")
 @Composable
-private fun ColorScheme.animated(): ColorScheme {
-    return ColorScheme(
+private fun ColorScheme.animated(): ColorScheme =
+    ColorScheme(
         background = animateColorAsState(background).value,
         error = animateColorAsState(error).value,
         errorContainer = animateColorAsState(errorContainer).value,
@@ -101,4 +107,3 @@ private fun ColorScheme.animated(): ColorScheme {
         outlineVariant = animateColorAsState(outlineVariant).value,
         scrim = animateColorAsState(scrim).value,
     )
-}

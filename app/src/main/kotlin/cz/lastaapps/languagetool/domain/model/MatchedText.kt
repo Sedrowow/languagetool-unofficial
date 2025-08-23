@@ -15,23 +15,37 @@ internal data class MatchedText(
     val isTouched: Boolean, // if the user has edited the text after the request
 ) {
     val visibleErrors by lazy {
-        errors.filter { !it.isSkipped }
+        errors
+            .filter { !it.isSkipped }
             .toPersistentList()
     }
 
     companion object {
         @Suppress("SpellCheckingInspection")
         val empty
-            get() = MatchedText(
+            get() =
+                MatchedText(
 //                text = "",
 //                text = "This sentenci seplling wrong is.",
 //                text = "So how are you doing thoday?",
 //                text = "Errors will be underlined in different colours: we will mark seplling errors with red underilnes. Furthermore grammar error's are highlighted in yellow.",
-                text = "LanguageTool is your intelligent writing assistant for all common browsers and word processors. Write or paste your text here too have it checked continuously. Errors will be underlined in different colours: we will mark seplling errors with red underilnes. Furthermore grammar error's are highlighted in yellow. LanguageTool also marks style issues in a reliable manner by underlining them in blue. did you know that you can sea synonyms by double clicking a word? Its a impressively versatile tool especially if youd like to tell a colleague from over sea's about what happened at 5 PM in the afternoon on Monday, 27 May 2007.",
-                errors = persistentListOf(),
-                isComplete = None,
-                isTouched = true,
-            )
+                    text =
+                        "LanguageTool is your intelligent writing assistant " +
+                            "for all common browsers and word processors. " +
+                            "Write or paste your text here too have it checked continuously. " +
+                            "Errors will be underlined in different colours: " +
+                            "we will mark seplling errors with red underilnes. " +
+                            "Furthermore grammar error's are highlighted in yellow. " +
+                            "LanguageTool also marks style issues in a reliable " +
+                            "manner by underlining them in blue. " +
+                            "did you know that you can sea synonyms by double clicking a word? " +
+                            "Its a impressively versatile tool especially if youd like to tell " +
+                            "a colleague from over sea's about what happened at 5 PM " +
+                            "in the afternoon on Monday, 27 May 2007.",
+                    errors = persistentListOf(),
+                    isComplete = None,
+                    isTouched = true,
+                )
     }
 }
 
@@ -56,7 +70,10 @@ internal data class MatchedError(
             MatchedError(
                 index = 0,
                 isSkipped = false,
-                message = "Use “a” instead of ‘an’ if the following word doesn’t start with a vowel sound, e.g. ‘a sentence’, ‘a university’.",
+                message =
+                    "Use “a” instead of ‘an’ if the following " +
+                        "word doesn’t start with a vowel sound, " +
+                        "e.g. ‘a sentence’, ‘a university’.",
                 shortMessage = "Wrong article",
                 range = range,
                 original = "hitler",
@@ -72,12 +89,16 @@ internal data class MatchedError(
     }
 
     infix fun almostSame(other: MatchedError): Boolean =
-        message == other.message
-            && shortMessage == other.shortMessage
-            && range == other.range
-            && original == other.original
+        message == other.message &&
+            shortMessage == other.shortMessage &&
+            range == other.range &&
+            original == other.original
 }
 
 enum class ErrorType {
-    GRAMMAR, SPELLING, STYLE, PUNCTUATION, OTHER
+    GRAMMAR,
+    SPELLING,
+    STYLE,
+    PUNCTUATION,
+    OTHER,
 }

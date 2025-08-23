@@ -72,7 +72,10 @@ internal fun MatchDto.toDomain(
         ruleCategoryName = rule.category?.name,
         ruleDescription = this.rule.description,
         errorType = this.rule.toErrorType(),
-        explanationUrl = this.rule.urls?.firstOrNull()?.value,
+        explanationUrl =
+            this.rule.urls
+                ?.firstOrNull()
+                ?.value,
         isPremium = rule.isPremium,
     )
 }
@@ -92,7 +95,6 @@ internal fun RuleDto.toErrorType() =
 
         "misspelling",
         -> ErrorType.SPELLING
-
 
         "typographical",
         -> ErrorType.PUNCTUATION

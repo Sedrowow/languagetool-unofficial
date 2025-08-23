@@ -52,15 +52,18 @@ internal fun SettingsScreen(
         mutableStateOf(credentialsState.apiKey)
     }
     val apiUrlSame = apiUrlState.url == apiUrl && !apiUrlState.isChecking
-    val credentialsSame = credentialsState.username == username && credentialsState.apiKey == apiKey
-        && !credentialsState.isChecking
+    val credentialsSame =
+        credentialsState.username == username &&
+            credentialsState.apiKey == apiKey &&
+            !credentialsState.isChecking
 
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(
-            PaddingTokens.Medium,
-            Alignment.CenterVertically,
-        ),
+        verticalArrangement =
+            Arrangement.spacedBy(
+                PaddingTokens.Medium,
+                Alignment.CenterVertically,
+            ),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -69,15 +72,16 @@ internal fun SettingsScreen(
             textAlign = TextAlign.Center,
         )
 
-        val textFieldModifier = Modifier
-            .fillMaxWidth()
-            .sizeIn(maxWidth = 512.dp)
+        val textFieldModifier =
+            Modifier
+                .fillMaxWidth()
+                .sizeIn(maxWidth = 512.dp)
 
         OutlinedTextField(
             value = apiUrl,
             onValueChange = { apiUrl = it },
             label = { Text(stringResource(id = R.string.label_custom_api_url)) },
-            placeholder = { Text(SettingsTokens.defaultApiUrl) },
+            placeholder = { Text(SettingsTokens.DEFAULT_API_URL) },
             enabled = !apiUrlState.isChecking,
             maxLines = 1,
             modifier = textFieldModifier,
@@ -95,15 +99,13 @@ internal fun SettingsScreen(
             Text(text = stringResource(id = R.string.button_save_and_check))
         }
 
-
         Spacer(Modifier.height(PaddingTokens.ExtraLarge))
-
 
         TextField(
             value = username,
             onValueChange = { username = it },
             label = { Text(stringResource(id = R.string.label_username_email)) },
-            placeholder = { Text(SettingsTokens.exampleUsername) },
+            placeholder = { Text(SettingsTokens.EXAMPLE_USERNAME) },
             enabled = !credentialsState.isChecking,
             maxLines = 1,
             modifier = textFieldModifier,
@@ -112,7 +114,7 @@ internal fun SettingsScreen(
             value = apiKey,
             onValueChange = { apiKey = it },
             label = { Text(stringResource(id = R.string.label_api_key)) },
-            placeholder = { Text(SettingsTokens.exampleApiKey) },
+            placeholder = { Text(SettingsTokens.EXAMPLE_API_KEY) },
             enabled = !credentialsState.isChecking,
             maxLines = 1,
             modifier = textFieldModifier,
@@ -143,21 +145,24 @@ private fun Checked(
         horizontalArrangement = Arrangement.spacedBy(PaddingTokens.Medium),
     ) {
         if (areSame && isValid != null) {
-            val color = if (isValid) {
-                MaterialTheme.colorScheme.secondary
-            } else {
-                MaterialTheme.colorScheme.error
-            }
-            val icon = if (isValid) {
-                Icons.Default.Verified
-            } else {
-                Icons.Default.Error
-            }
-            val text = if (isValid) {
-                R.string.text_checked
-            } else {
-                R.string.text_invalid
-            }.let { stringResource(id = it) }
+            val color =
+                if (isValid) {
+                    MaterialTheme.colorScheme.secondary
+                } else {
+                    MaterialTheme.colorScheme.error
+                }
+            val icon =
+                if (isValid) {
+                    Icons.Default.Verified
+                } else {
+                    Icons.Default.Error
+                }
+            val text =
+                if (isValid) {
+                    R.string.text_checked
+                } else {
+                    R.string.text_invalid
+                }.let { stringResource(id = it) }
 
             Icon(icon, contentDescription = null, tint = color)
             Text(text = text, color = color)
@@ -166,9 +171,9 @@ private fun Checked(
 }
 
 private object SettingsTokens {
-    const val defaultApiUrl = "https://api.languagetool.org/"
-    const val exampleUsername = "sponge.bob@bikinibottom.com"
+    const val DEFAULT_API_URL = "https://api.languagetool.org/"
+    const val EXAMPLE_USERNAME = "sponge.bob@bikinibottom.com"
 
     @Suppress("SpellCheckingInspection")
-    const val exampleApiKey = "XXXXXXXXXXXXXXXX"
+    const val EXAMPLE_API_KEY = "XXXXXXXXXXXXXXXX"
 }

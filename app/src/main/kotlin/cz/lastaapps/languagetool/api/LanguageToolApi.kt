@@ -30,43 +30,47 @@ internal class LanguageToolApiImpl(
     override suspend fun correct(
         text: String,
         config: CorrectionConfig,
-    ): Outcome<CorrectionDto> = catchingNetwork {
-        val credentials = apiCredentialsProvider.provideCredentials()
-        client.submitForm(
-            url = urlProvider.provideUrl() + "/v2/check",
-            formParameters = parameters {
-                append("text", text)
+    ): Outcome<CorrectionDto> =
+        catchingNetwork {
+            val credentials = apiCredentialsProvider.provideCredentials()
+            client
+                .submitForm(
+                    url = urlProvider.provideUrl() + "/v2/check",
+                    formParameters =
+                        parameters {
+                            append("text", text)
 
-                // language
-                append("language", config.language ?: "auto")
+                            // language
+                            append("language", config.language ?: "auto")
 
-                // motherTongue
-                config.motherTongue?.let {
-                    append("motherTongue", it)
-                }
+                            // motherTongue
+                            config.motherTongue?.let {
+                                append("motherTongue", it)
+                            }
 
-                // level
-                append(
-                    "level",
-                    if (config.isPicky) {
-                        "picky"
-                    } else {
-                        "default"
-                    },
-                )
+                            // level
+                            append(
+                                "level",
+                                if (config.isPicky) {
+                                    "picky"
+                                } else {
+                                    "default"
+                                },
+                            )
 
-                // hidden rules results
-                append("enableHiddenRules", config.hiddenRules.toString())
+                            // hidden rules results
+                            append("enableHiddenRules", config.hiddenRules.toString())
 
-                credentials.onSome {
-                    append("username", it.userName)
-                    append("apiKey", it.apiKey)
-                }
-            },
-        ).body()
-    }
+                            credentials.onSome {
+                                append("username", it.userName)
+                                append("apiKey", it.apiKey)
+                            }
+                        },
+                ).body()
+        }
 
-    override suspend fun getLanguages(): Outcome<List<SupportedLanguageDto>> = catchingNetwork {
-        client.get(urlProvider.provideUrl() + "/v2/languages").body()
-    }
+    override suspend fun getLanguages(): Outcome<List<SupportedLanguageDto>> =
+        catchingNetwork {
+            client.get(urlProvider.provideUrl() + "/v2/languages").body()
+        }
 }

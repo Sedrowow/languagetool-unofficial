@@ -22,15 +22,16 @@ fun PreviewWrapper(
     content: @Composable () -> Unit,
 ) = AppTheme {
     Surface(
-        color = MaterialTheme.colorScheme.background
+        color = MaterialTheme.colorScheme.background,
     ) {
         Box(
-            modifier = Modifier
-                .padding(screenPadding)
-                .sizeIn(
-                    maxWidth = 400.dp,
-                    maxHeight = 800.dp,
-                )
+            modifier =
+                Modifier
+                    .padding(screenPadding)
+                    .sizeIn(
+                        maxWidth = 400.dp,
+                        maxHeight = 800.dp,
+                    ),
         ) {
             content()
         }
@@ -38,11 +39,10 @@ fun PreviewWrapper(
 }
 
 @Composable
-fun PreviewDialogWrapper(
-    content: @Composable () -> Unit,
-) = AppTheme {
-    SaneDialogDecoration(content = content)
-}
+fun PreviewDialogWrapper(content: @Composable () -> Unit) =
+    AppTheme {
+        SaneDialogDecoration(content = content)
+    }
 
 @Composable
 fun PreviewColumnWrapper(
@@ -53,7 +53,7 @@ fun PreviewColumnWrapper(
     screenPadding = screenPadding,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(spacing)
+        verticalArrangement = Arrangement.spacedBy(spacing),
     ) {
         content()
     }

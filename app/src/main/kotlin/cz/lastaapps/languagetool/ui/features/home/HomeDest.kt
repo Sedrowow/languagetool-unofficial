@@ -17,7 +17,6 @@ import cz.lastaapps.languagetool.ui.features.home.components.HomeBottomAppBar
 import cz.lastaapps.languagetool.ui.features.home.components.TextCorrectionField
 import kotlinx.coroutines.launch
 
-
 @Composable
 internal fun HomeDest(
     viewModel: HomeViewModel,
@@ -123,4 +122,3 @@ internal fun HomeDest(
         )
     }
 }
-

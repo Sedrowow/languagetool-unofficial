@@ -10,7 +10,6 @@ internal fun MatchedText.replace(
     range: IntRange,
     newText: String,
 ): MatchedText {
-
     // empty range
     if (range.last < range.first && newText == "") {
         return this
@@ -24,18 +23,21 @@ internal fun MatchedText.replace(
     val updatedText = text.replaceRange(range, newText)
 
     val rangeWidth = newText.length - range.sizeAsExclusive
-    val validMatches = errors.filter { error ->
-        error.range.last.inc() < range.first // end of error
-            || range.last.inc() < error.range.first // start of error
-    }.map { error ->
-        if (error.range.first < range.first) {
-            error
-        } else {
-            error.copy(
-                range = error.range.moveBy(rangeWidth),
-            )
-        }
-    }.toPersistentList()
+    val validMatches =
+        errors
+            .filter { error ->
+                error.range.last.inc() < range.first ||
+                    // end of error
+                    range.last.inc() < error.range.first // start of error
+            }.map { error ->
+                if (error.range.first < range.first) {
+                    error
+                } else {
+                    error.copy(
+                        range = error.range.moveBy(rangeWidth),
+                    )
+                }
+            }.toPersistentList()
 
     return copy(
         text = updatedText,
@@ -76,23 +78,25 @@ internal fun textDiff(
     if (lastDiffIndex == -1) {
         return when {
             t1.length > t2.length -> (0 withLength t1.length - t2.length).moveBy(firstDiffIndex) to ""
-            t1.length < t2.length -> firstDiffIndex withLength 0 to t2.substring(
-                (0 until t2.length - t1.length).moveBy(
-                    firstDiffIndex
-                )
-            )
+            t1.length < t2.length ->
+                firstDiffIndex withLength 0 to
+                    t2.substring(
+                        (0 until t2.length - t1.length).moveBy(
+                            firstDiffIndex,
+                        ),
+                    )
 
             else -> 0 withLength 0 to ""
         }
     }
 
-
     val diffLength = (t1.lastIndex - lastDiffIndex) - firstDiffIndex + 1
 
-    return firstDiffIndex withLength diffLength to t2.substring(
-        firstDiffIndex,
-        t2.lastIndex - lastDiffIndex + 1
-    )
+    return firstDiffIndex withLength diffLength to
+        t2.substring(
+            firstDiffIndex,
+            t2.lastIndex - lastDiffIndex + 1,
+        )
 }
 
 internal fun MatchedText.getErrorIndexForCursor(cursorPosition: Int): Int =

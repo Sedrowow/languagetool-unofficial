@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -103,8 +103,9 @@ private fun MatchDetailDialogContent(
         Spacer(modifier = Modifier.height(PaddingTokens.MidLarge))
 
         Text(
-            text = error.ruleCategoryName
-                ?: stringResource(id = R.string.title_unknown_rule),
+            text =
+                error.ruleCategoryName
+                    ?: stringResource(id = R.string.title_unknown_rule),
             style = MaterialTheme.typography.titleLarge,
         )
 
@@ -118,7 +119,8 @@ private fun MatchDetailDialogContent(
                 modifier = Modifier.align(Alignment.End),
             ) {
                 Icon(
-                    imageVector = Icons.Default.OpenInNew, contentDescription = null,
+                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                    contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(PaddingTokens.Small))
@@ -138,10 +140,11 @@ private fun PremiumBadge(modifier: Modifier = Modifier) {
         Text(
             stringResource(id = R.string.text_premium),
             style = MaterialTheme.typography.labelSmall,
-            modifier = modifier.padding(
-                horizontal = PaddingTokens.Small,
-                vertical = PaddingTokens.Tiny,
-            ),
+            modifier =
+                modifier.padding(
+                    horizontal = PaddingTokens.Small,
+                    vertical = PaddingTokens.Tiny,
+                ),
         )
     }
 }
@@ -152,23 +155,24 @@ fun Sentence(
     range: IntRange,
     modifier: Modifier = Modifier,
 ) {
-    val sentence = buildAnnotatedString {
-        val s1 = text.substring(0, range.first)
-        val s2 = text.substring(range)
-        val s3 = text.substring(range.last + 1)
+    val sentence =
+        buildAnnotatedString {
+            val s1 = text.substring(0, range.first)
+            val s2 = text.substring(range)
+            val s3 = text.substring(range.last + 1)
 
-        append(s1)
-        pushStyle(
-            SpanStyle(
-                fontWeight = FontWeight.W600,
-                color = MaterialTheme.colorScheme.error,
-                textDecoration = TextDecoration.Underline,
-            ),
-        )
-        append(s2)
-        pop()
-        append(s3)
-    }
+            append(s1)
+            pushStyle(
+                SpanStyle(
+                    fontWeight = FontWeight.W600,
+                    color = MaterialTheme.colorScheme.error,
+                    textDecoration = TextDecoration.Underline,
+                ),
+            )
+            append(s2)
+            pop()
+            append(s3)
+        }
     Text(
         text = sentence,
         modifier = modifier,
@@ -191,10 +195,11 @@ fun ErrorBadge(
         Text(
             suggestion,
             style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(
-                horizontal = PaddingTokens.MidSmall,
-                vertical = PaddingTokens.Smaller,
-            ),
+            modifier =
+                Modifier.padding(
+                    horizontal = PaddingTokens.MidSmall,
+                    vertical = PaddingTokens.Smaller,
+                ),
         )
     }
 }
@@ -214,20 +219,22 @@ fun SkipBadge(
         Text(
             stringResource(id = R.string.label_skip),
             style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(
-                horizontal = PaddingTokens.MidSmall,
-                vertical = PaddingTokens.Smaller,
-            ),
+            modifier =
+                Modifier.padding(
+                    horizontal = PaddingTokens.MidSmall,
+                    vertical = PaddingTokens.Smaller,
+                ),
         )
     }
 }
 
 @Preview
 @Composable
-private fun MatchDetailDialogContentPreview() = PreviewDialogWrapper {
-    MatchDetailDialogContent(
-        error = MatchedError.example(),
-        onApplySuggestion = {},
-        onSkip = {},
-    )
-}
+private fun MatchDetailDialogContentPreview() =
+    PreviewDialogWrapper {
+        MatchDetailDialogContent(
+            error = MatchedError.example(),
+            onApplySuggestion = {},
+            onSkip = {},
+        )
+    }

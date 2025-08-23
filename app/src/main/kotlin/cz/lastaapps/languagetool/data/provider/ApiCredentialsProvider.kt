@@ -14,6 +14,5 @@ internal interface ApiCredentialsProvider {
 internal class ApiCredentialsProviderImpl(
     private val preferences: AppPreferences,
 ) : ApiCredentialsProvider {
-    override suspend fun provideCredentials(): Option<ApiCredentials> =
-        preferences.getApiCredentials().first().toOption()
+    override suspend fun provideCredentials(): Option<ApiCredentials> = preferences.getApiCredentials().first().toOption()
 }

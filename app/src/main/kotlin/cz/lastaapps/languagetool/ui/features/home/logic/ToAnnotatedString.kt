@@ -11,31 +11,32 @@ import cz.lastaapps.languagetool.domain.model.ErrorType
 import cz.lastaapps.languagetool.domain.model.MatchedText
 
 @Composable
-internal fun MatchedText.toAnnotatedString() = remember(this) {
-    buildAnnotatedString {
-        var lastIndex = 0
-        visibleErrors.forEach {
-            append(text.substring(lastIndex, it.range.first))
+internal fun MatchedText.toAnnotatedString() =
+    remember(this) {
+        buildAnnotatedString {
+            var lastIndex = 0
+            visibleErrors.forEach {
+                append(text.substring(lastIndex, it.range.first))
 
-            val color = it.errorType.toColor()
-            // val color = MaterialTheme.colorScheme.error
-            pushStyle(
-                SpanStyle(
-                    // color = Color.White,
-                    // background = color,
-                    color = color,
-                    textDecoration = TextDecoration.Underline,
-                    fontWeight = FontWeight.SemiBold,
-                ),
-            )
-            append(text.substring(it.range))
-            pop()
+                val color = it.errorType.toColor()
+                // val color = MaterialTheme.colorScheme.error
+                pushStyle(
+                    SpanStyle(
+                        // color = Color.White,
+                        // background = color,
+                        color = color,
+                        textDecoration = TextDecoration.Underline,
+                        fontWeight = FontWeight.SemiBold,
+                    ),
+                )
+                append(text.substring(it.range))
+                pop()
 
-            lastIndex = it.range.last + 1
+                lastIndex = it.range.last + 1
+            }
+
+            append(text.substring(lastIndex, text.length))
         }
-
-        append(text.substring(lastIndex, text.length))
     }
-}
 
 fun ErrorType.toColor() = Color.Red

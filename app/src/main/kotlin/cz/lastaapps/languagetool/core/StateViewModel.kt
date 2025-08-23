@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import arrow.fx.coroutines.resource
+import arrow.fx.coroutines.use
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.Flow
@@ -19,12 +20,12 @@ import kotlinx.coroutines.sync.withLock
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
-
-open class StateViewModel<State : VMState>(initial: State) : ViewModel() {
+open class StateViewModel<State : VMState>(
+    initial: State,
+) : ViewModel() {
     private val state = MutableStateFlow(initial)
 
-    protected fun updateState(function: State.() -> State) =
-        state.update(function)
+    protected fun updateState(function: State.() -> State) = state.update(function)
 
     protected fun latestState() = state.value
 
@@ -35,16 +36,18 @@ open class StateViewModel<State : VMState>(initial: State) : ViewModel() {
 
     private var didAppear: Boolean = false
     private val didAppearMutex = Mutex()
-    protected fun launchOnlyOnce(function: suspend () -> Unit): Unit = launchVM {
-        didAppearMutex.withLock {
-            if (didAppear) {
-                return@launchVM
-            } else {
-                didAppear = true
-                function()
+
+    protected fun launchOnlyOnce(function: suspend () -> Unit): Unit =
+        launchVM {
+            didAppearMutex.withLock {
+                if (didAppear) {
+                    return@launchVM
+                } else {
+                    didAppear = true
+                    function()
+                }
             }
         }
-    }
 
     protected suspend fun <R> withLoading(
         loading: State.(isLoading: Boolean) -> State,
@@ -58,17 +61,17 @@ open class StateViewModel<State : VMState>(initial: State) : ViewModel() {
 fun ViewModel.launchVMJob(
     context: CoroutineContext = EmptyCoroutineContext,
     start: CoroutineStart = CoroutineStart.DEFAULT,
-    block: suspend CoroutineScope.() -> Unit
+    block: suspend CoroutineScope.() -> Unit,
 ) = viewModelScope.launch(context, start, block)
 
 fun ViewModel.launchVM(
     context: CoroutineContext = EmptyCoroutineContext,
     start: CoroutineStart = CoroutineStart.DEFAULT,
-    block: suspend CoroutineScope.() -> Unit
+    block: suspend CoroutineScope.() -> Unit,
 ) = launchVMJob(context, start, block).let { }
 
-context(ViewModel)
-fun <T> Flow<T>.launchInVM() = this.launchIn(viewModelScope)
+context(vm: ViewModel)
+fun <T> Flow<T>.launchInVM() = this.launchIn(vm.viewModelScope)
 
 @Immutable
 interface VMState

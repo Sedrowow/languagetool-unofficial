@@ -53,13 +53,18 @@ private fun SaneDialogLogic(
     val outerInteractionSrc = remember { MutableInteractionSource() }
     val innerInteractionSrc = remember { MutableInteractionSource() }
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .clickable(outerInteractionSrc, null, onClick = {
-                if (properties.dismissOnClickOutside) {
-                    onDismiss()
-                }
-            }),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .clickable(
+                    outerInteractionSrc,
+                    null,
+                    onClick = {
+                        if (properties.dismissOnClickOutside) {
+                            onDismiss()
+                        }
+                    },
+                ),
         contentAlignment = Alignment.Center,
     ) {
         Box(modifier = Modifier.clickable(innerInteractionSrc, null) { }) {
@@ -69,18 +74,17 @@ private fun SaneDialogLogic(
 }
 
 @Composable
-fun SaneDialogDecoration(
-    content: @Composable () -> Unit,
-) {
+fun SaneDialogDecoration(content: @Composable () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surface,
         tonalElevation = 6.dp,
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Box(
-            modifier = Modifier
-                .padding(PaddingTokens.More.Dialog)
-                .sizeIn(minWidth = 280.dp, maxWidth = 560.dp),
+            modifier =
+                Modifier
+                    .padding(PaddingTokens.More.Dialog)
+                    .sizeIn(minWidth = 280.dp, maxWidth = 560.dp),
             contentAlignment = Alignment.Center,
         ) {
             content()
@@ -94,25 +98,26 @@ fun NavGraphBuilder.saneDialog(
     arguments: List<NamedNavArgument> = emptyList(),
     deepLinks: List<NavDeepLink> = emptyList(),
     dialogProperties: DialogProperties = DialogProperties(),
-    content: @Composable (NavBackStackEntry) -> Unit
+    content: @Composable (NavBackStackEntry) -> Unit,
 ) {
     addDestination(
-        DialogNavigator.Destination(
-            provider[DialogNavigator::class],
-            dialogProperties,
-            content = { entry ->
-                SaneDialogLogic(onDismiss, properties = dialogProperties) {
-                    content(entry)
+        DialogNavigator
+            .Destination(
+                provider[DialogNavigator::class],
+                dialogProperties,
+                content = { entry ->
+                    SaneDialogLogic(onDismiss, properties = dialogProperties) {
+                        content(entry)
+                    }
+                },
+            ).apply {
+                this.route = route
+                arguments.forEach { (argumentName, argument) ->
+                    addArgument(argumentName, argument)
+                }
+                deepLinks.forEach { deepLink ->
+                    addDeepLink(deepLink)
                 }
             },
-        ).apply {
-            this.route = route
-            arguments.forEach { (argumentName, argument) ->
-                addArgument(argumentName, argument)
-            }
-            deepLinks.forEach { deepLink ->
-                addDeepLink(deepLink)
-            }
-        }
     )
 }

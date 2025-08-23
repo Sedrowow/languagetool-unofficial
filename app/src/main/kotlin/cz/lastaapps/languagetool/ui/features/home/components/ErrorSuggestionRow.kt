@@ -60,20 +60,23 @@ internal fun ErrorSuggestionRow(
     onDetail: (MatchedError) -> Unit,
     errorSuggestionsRowState: LazyListState = rememberLazyListState(),
 ) {
-    val errorIndex = remember(matched, cursorPosition) {
-        matched.getErrorIndexForCursor(cursorPosition)
-            .coerceAtLeast(0)
-    }
+    val errorIndex =
+        remember(matched, cursorPosition) {
+            matched
+                .getErrorIndexForCursor(cursorPosition)
+                .coerceAtLeast(0)
+        }
     LaunchedEffect(errorIndex) {
         errorSuggestionsRowState.animateScrollToItem(errorIndex, 0)
     }
 
     LazyRow(
         state = errorSuggestionsRowState,
-        modifier = Modifier
-            .verticalScroll(rememberScrollState())
-            .fillMaxWidth()
-            .animateContentSize(),
+        modifier =
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
+                .animateContentSize(),
         horizontalArrangement = Arrangement.spacedBy(PaddingTokens.MidSmall),
     ) {
         if (progress == CheckProgress.Processing) {
@@ -87,7 +90,7 @@ internal fun ErrorSuggestionRow(
                 onSuggestion = { onApplySuggestion(error, it) },
                 onSkip = { onSkip(error) },
                 error = error,
-                modifier = Modifier.animateItemPlacement(),
+                modifier = Modifier.animateItem(),
             )
         }
     }
@@ -104,20 +107,21 @@ internal fun ErrorSuggestionRowItem(
 ) {
     ElevatedCard(
         onClick = onDetail,
-        modifier = modifier
-            .sizeIn(
-                minWidth = ErrorSuggestionTokens.minWidth,
-                maxWidth = ErrorSuggestionTokens.maxWidth - 40.dp,
-            )
-            .height(ErrorSuggestionTokens.height)
-            .padding(bottom = PaddingTokens.Small),
+        modifier =
+            modifier
+                .sizeIn(
+                    minWidth = ErrorSuggestionTokens.minWidth,
+                    maxWidth = ErrorSuggestionTokens.maxWidth - 40.dp,
+                ).height(ErrorSuggestionTokens.height)
+                .padding(bottom = PaddingTokens.Small),
     ) {
         Column(
-            modifier = modifier
-                .padding(PaddingTokens.Small)
-                .clip(MaterialTheme.shapes.medium)
-                .width(IntrinsicSize.Max)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                modifier
+                    .padding(PaddingTokens.Small)
+                    .clip(MaterialTheme.shapes.medium)
+                    .width(IntrinsicSize.Max)
+                    .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(PaddingTokens.Small),
         ) {
@@ -191,12 +195,13 @@ private fun SuggestionItem(
         Text(
             text = suggestion,
             style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier
-                .sizeIn(minHeight = ErrorSuggestionTokens.minSuggestionHeight)
-                .padding(
-                    horizontal = PaddingTokens.MidSmall,
-                    vertical = PaddingTokens.Smaller,
-                ),
+            modifier =
+                Modifier
+                    .sizeIn(minHeight = ErrorSuggestionTokens.minSuggestionHeight)
+                    .padding(
+                        horizontal = PaddingTokens.MidSmall,
+                        vertical = PaddingTokens.Smaller,
+                    ),
         )
     }
 }
@@ -215,12 +220,13 @@ private fun SkipItem(
         Text(
             text = stringResource(id = R.string.label_skip),
             style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier
-                .sizeIn(minHeight = ErrorSuggestionTokens.minSuggestionHeight)
-                .padding(
-                    horizontal = PaddingTokens.MidSmall,
-                    vertical = PaddingTokens.Smaller,
-                ),
+            modifier =
+                Modifier
+                    .sizeIn(minHeight = ErrorSuggestionTokens.minSuggestionHeight)
+                    .padding(
+                        horizontal = PaddingTokens.MidSmall,
+                        vertical = PaddingTokens.Smaller,
+                    ),
         )
     }
 }
@@ -234,12 +240,13 @@ private object ErrorSuggestionTokens {
 
 @Preview
 @Composable
-private fun ErrorSuggestionRowItemPreview() = PreviewWrapper {
-    ErrorSuggestionRowItem(
-        onDetail = {},
-        onSkip = {},
-        onSuggestion = {},
-        error = MatchedError.example(IntRange(0, 0)),
-        modifier = Modifier,
-    )
-}
+private fun ErrorSuggestionRowItemPreview() =
+    PreviewWrapper {
+        ErrorSuggestionRowItem(
+            onDetail = {},
+            onSkip = {},
+            onSuggestion = {},
+            error = MatchedError.example(IntRange(0, 0)),
+            modifier = Modifier,
+        )
+    }

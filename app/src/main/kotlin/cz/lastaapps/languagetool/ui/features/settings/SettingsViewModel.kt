@@ -14,89 +14,103 @@ internal class SettingsViewModel(
     private val preferences: AppPreferences,
     private val repo: LangToolRepository,
 ) : StateViewModel<SettingsState>(SettingsState()) {
-
-    fun onAppear() = launchOnlyOnce {
-        preferences.getApiUrl().first()
-            ?.let {
-                updateState {
-                    copy(apiUrl = apiUrl.copy(url = it))
+    fun onAppear() =
+        launchOnlyOnce {
+            preferences
+                .getApiUrl()
+                .first()
+                ?.let {
+                    updateState {
+                        copy(apiUrl = apiUrl.copy(url = it))
+                    }
                 }
-            }
-        preferences.getUsername().first()
-            ?.let {
-                updateState {
-                    copy(credentials = credentials.copy(username = it))
+            preferences
+                .getUsername()
+                .first()
+                ?.let {
+                    updateState {
+                        copy(credentials = credentials.copy(username = it))
+                    }
                 }
-            }
-        preferences.getApiKey().first()
-            ?.let {
-                updateState {
-                    copy(credentials = credentials.copy(apiKey = it))
+            preferences
+                .getApiKey()
+                .first()
+                ?.let {
+                    updateState {
+                        copy(credentials = credentials.copy(apiKey = it))
+                    }
                 }
-            }
-    }
-
-    fun saveApiUrl(apiUrl: String) = launchVM {
-        var url = apiUrl.trim()
-        if (url.isNotEmpty()) {
-            if (!(url.startsWith("https://") || url.startsWith("http://"))) {
-                url = "https://$url"
-            }
-            if (url.endsWith("/")) {
-                url = url.dropLast(1)
-            }
-            if (url.endsWith("/v2")) {
-                url = url.dropLast(3)
-            }
         }
 
-        preferences.setApiUrl(url)
+    fun saveApiUrl(apiUrl: String) =
+        launchVM {
+            var url = apiUrl.trim()
+            if (url.isNotEmpty()) {
+                if (!(url.startsWith("https://") || url.startsWith("http://"))) {
+                    url = "https://$url"
+                }
+                if (url.endsWith("/")) {
+                    url = url.dropLast(1)
+                }
+                if (url.endsWith("/v2")) {
+                    url = url.dropLast(3)
+                }
+            }
 
-        updateState {
-            copy(
-                apiUrl = this.apiUrl.copy(
-                    url = url,
-                    isChecking = true,
-                ),
-            )
-        }
+            preferences.setApiUrl(url)
 
-        when (repo.correctText("This is wong.")) {
-            is Either.Right -> {
-                updateState {
-                    copy(
-                        apiUrl = this.apiUrl.copy(
-                            isChecking = false,
-                            isValid = true,
+            updateState {
+                copy(
+                    apiUrl =
+                        this.apiUrl.copy(
+                            url = url,
+                            isChecking = true,
                         ),
-                    )
-                }
+                )
             }
 
-            is Either.Left -> {
-                updateState {
-                    copy(
-                        apiUrl = this.apiUrl.copy(
-                            isChecking = false,
-                            isValid = false,
-                        ),
-                    )
+            when (repo.correctText("This is wong.")) {
+                is Either.Right -> {
+                    updateState {
+                        copy(
+                            apiUrl =
+                                this.apiUrl.copy(
+                                    isChecking = false,
+                                    isValid = true,
+                                ),
+                        )
+                    }
+                }
+
+                is Either.Left -> {
+                    updateState {
+                        copy(
+                            apiUrl =
+                                this.apiUrl.copy(
+                                    isChecking = false,
+                                    isValid = false,
+                                ),
+                        )
+                    }
                 }
             }
         }
-    }
 
-    fun saveCredentials(username: String, apiKey: String) = launchVM {
+    fun saveCredentials(
+        username: String,
+        apiKey: String,
+    ) = launchVM {
         preferences.setUsername(username.trim())
         preferences.setApiKey(apiKey.trim())
 
         updateState {
             copy(
-                credentials = credentials.copy(
-                    username = username,
-                    apiKey = apiKey,
-                    isChecking = true,
-                ),
+                credentials =
+                    credentials.copy(
+                        username = username,
+                        apiKey = apiKey,
+                        isChecking = true,
+                    ),
             )
         }
 
@@ -104,10 +118,11 @@ internal class SettingsViewModel(
             is Either.Right -> {
                 updateState {
                     copy(
-                        credentials = credentials.copy(
-                            isChecking = false,
-                            isValid = username.isBlank() == apiKey.isBlank(),
-                        ),
+                        credentials =
+                            credentials.copy(
+                                isChecking = false,
+                                isValid = username.isBlank() == apiKey.isBlank(),
+                            ),
                     )
                 }
             }
@@ -115,10 +130,11 @@ internal class SettingsViewModel(
             is Either.Left -> {
                 updateState {
                     copy(
-                        credentials = credentials.copy(
-                            isChecking = false,
-                            isValid = false,
-                        ),
+                        credentials =
+                            credentials.copy(
+                                isChecking = false,
+                                isValid = false,
+                            ),
                     )
                 }
             }
@@ -127,15 +143,17 @@ internal class SettingsViewModel(
 }
 
 internal data class SettingsState(
-    val apiUrl: ApiUrlState = ApiUrlState(
-        "",
-        isChecking = false,
-        isValid = null,
-    ),
-    val credentials: CredentialsState = CredentialsState(
-        "",
-        "",
-        isChecking = false,
-        isValid = null,
-    ),
+    val apiUrl: ApiUrlState =
+        ApiUrlState(
+            "",
+            isChecking = false,
+            isValid = null,
+        ),
+    val credentials: CredentialsState =
+        CredentialsState(
+            "",
+            "",
+            isChecking = false,
+            isValid = null,
+        ),
 ) : VMState

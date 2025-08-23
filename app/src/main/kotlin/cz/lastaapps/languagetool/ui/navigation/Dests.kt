@@ -9,5 +9,5 @@ object Dests {
     const val SETTINGS = "settings"
     const val SPELLCHECK = "spellcheck"
 
-    const val starting = HOME
+    val starting get() = HOME
 }
