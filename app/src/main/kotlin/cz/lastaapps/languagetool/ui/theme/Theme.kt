@@ -15,8 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
-import cz.lastaapps.languagetool.ui.theme.generated.DarkColors
-import cz.lastaapps.languagetool.ui.theme.generated.LightColors
+import cz.lastaapps.languagetool.ui.theme.generated.darkScheme
+import cz.lastaapps.languagetool.ui.theme.generated.lightScheme
 
 @Composable
 fun AppTheme(
@@ -36,13 +36,13 @@ fun AppTheme(
                     dynamicDarkColorScheme(LocalContext.current)
                 }
             } else {
-                error("You fucked up")
+                error("You've fucked up")
             }
         } else {
             if (isLightMode) {
-                LightColors
+                lightScheme
             } else {
-                DarkColors
+                darkScheme
             }
         }.animated()
 
@@ -77,33 +77,40 @@ fun AppTheme(
 @Composable
 private fun ColorScheme.animated(): ColorScheme =
     ColorScheme(
-        background = animateColorAsState(background).value,
-        error = animateColorAsState(error).value,
-        errorContainer = animateColorAsState(errorContainer).value,
-        inverseOnSurface = animateColorAsState(inverseOnSurface).value,
-        inversePrimary = animateColorAsState(inversePrimary).value,
-        inverseSurface = animateColorAsState(inverseSurface).value,
-        onBackground = animateColorAsState(onBackground).value,
-        onError = animateColorAsState(onError).value,
-        onErrorContainer = animateColorAsState(onErrorContainer).value,
-        onPrimary = animateColorAsState(onPrimary).value,
-        onPrimaryContainer = animateColorAsState(onPrimaryContainer).value,
-        onSecondary = animateColorAsState(onSecondary).value,
-        onSecondaryContainer = animateColorAsState(onSecondaryContainer).value,
-        onSurface = animateColorAsState(onSurface).value,
-        onSurfaceVariant = animateColorAsState(onSurfaceVariant).value,
-        onTertiary = animateColorAsState(onTertiary).value,
-        onTertiaryContainer = animateColorAsState(onTertiaryContainer).value,
-        outline = animateColorAsState(outline).value,
         primary = animateColorAsState(primary).value,
+        onPrimary = animateColorAsState(onPrimary).value,
         primaryContainer = animateColorAsState(primaryContainer).value,
+        onPrimaryContainer = animateColorAsState(onPrimaryContainer).value,
+        inversePrimary = animateColorAsState(inversePrimary).value,
         secondary = animateColorAsState(secondary).value,
+        onSecondary = animateColorAsState(onSecondary).value,
         secondaryContainer = animateColorAsState(secondaryContainer).value,
-        surface = animateColorAsState(surface).value,
-        surfaceVariant = animateColorAsState(surfaceVariant).value,
-        surfaceTint = animateColorAsState(surfaceTint).value,
+        onSecondaryContainer = animateColorAsState(onSecondaryContainer).value,
         tertiary = animateColorAsState(tertiary).value,
+        onTertiary = animateColorAsState(onTertiary).value,
         tertiaryContainer = animateColorAsState(tertiaryContainer).value,
+        onTertiaryContainer = animateColorAsState(onTertiaryContainer).value,
+        background = animateColorAsState(background).value,
+        onBackground = animateColorAsState(onBackground).value,
+        surface = animateColorAsState(surface).value,
+        onSurface = animateColorAsState(onSurface).value,
+        surfaceVariant = animateColorAsState(surfaceVariant).value,
+        onSurfaceVariant = animateColorAsState(onSurfaceVariant).value,
+        surfaceTint = animateColorAsState(surfaceTint).value,
+        inverseSurface = animateColorAsState(inverseSurface).value,
+        inverseOnSurface = animateColorAsState(inverseOnSurface).value,
+        error = animateColorAsState(error).value,
+        onError = animateColorAsState(onError).value,
+        errorContainer = animateColorAsState(errorContainer).value,
+        onErrorContainer = animateColorAsState(onErrorContainer).value,
+        outline = animateColorAsState(outline).value,
         outlineVariant = animateColorAsState(outlineVariant).value,
         scrim = animateColorAsState(scrim).value,
+        surfaceBright = animateColorAsState(surfaceBright).value,
+        surfaceDim = animateColorAsState(surfaceDim).value,
+        surfaceContainer = animateColorAsState(surfaceContainer).value,
+        surfaceContainerHigh = animateColorAsState(surfaceContainerHigh).value,
+        surfaceContainerHighest = animateColorAsState(surfaceContainerHighest).value,
+        surfaceContainerLow = animateColorAsState(surfaceContainerLow).value,
+        surfaceContainerLowest = animateColorAsState(surfaceContainerLowest).value,
     )
