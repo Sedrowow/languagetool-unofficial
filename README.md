@@ -7,7 +7,7 @@ Currently, you can only check text you type in the app itself,
 support for system-wide spell check is planned.
 **This app is not on my priority list**, do not expect rapid (if even any) development.
 
-![App showcase](assets/LanguageTool.png)
+<img src="assets/LanguageTool.png" alt="App showcase" style="width:25%;"/>You wouldn't center a div.
 
 ## Try it out
 
