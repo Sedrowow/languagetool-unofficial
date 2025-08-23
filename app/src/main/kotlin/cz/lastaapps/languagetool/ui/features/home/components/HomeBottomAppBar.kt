@@ -22,7 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -75,46 +75,55 @@ fun HomeBottomAppBar(
             )
         }
 
-        ExtendedFloatingActionButton(
-            text = {
-                Text(
-                    when (progress) {
-                        CheckProgress.Processing -> R.string.label_processing
-                        is CheckProgress.RateLimit -> R.string.label_limited
-                        CheckProgress.Ready -> R.string.label_ready
-                    }.let { stringResource(id = it) },
-                    modifier = Modifier.animateContentSize(),
-                )
-            },
-            icon = {
-                when (progress) {
-                    CheckProgress.Processing ->
-                        CircularProgressIndicator()
-
-                    is CheckProgress.RateLimit -> {
-                        var target by rememberSaveable { mutableStateOf(1f) }
-                        val barProgress by animateFloatAsState(
-                            targetValue = target,
-                            label = "Rate Limit",
-                            animationSpec =
-                                tween(
-                                    durationMillis = progress.duration.inWholeMilliseconds.toInt(),
-                                    easing = LinearEasing,
-                                ),
-                        )
-                        LaunchedEffect(Unit) { target = 0f }
-                        CircularProgressIndicator(barProgress)
-                    }
-
-                    CheckProgress.Ready ->
-                        Icon(
-                            Icons.Default.Done,
-                            contentDescription = null,
-                        )
-                }
-            },
-            onClick = onCheck,
-            modifier = Modifier.padding(end = PaddingTokens.Small),
-        )
+        ChecksFloatingButton(progress, onCheck)
     }
+}
+
+@Composable
+fun ChecksFloatingButton(
+    progress: CheckProgress,
+    onCheck: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ExtendedFloatingActionButton(
+        text = {
+            Text(
+                when (progress) {
+                    CheckProgress.Processing -> R.string.label_processing
+                    is CheckProgress.RateLimit -> R.string.label_limited
+                    CheckProgress.Ready -> R.string.label_ready
+                }.let { stringResource(id = it) },
+                modifier = Modifier.animateContentSize(),
+            )
+        },
+        icon = {
+            when (progress) {
+                CheckProgress.Processing ->
+                    CircularProgressIndicator()
+
+                is CheckProgress.RateLimit -> {
+                    var target by rememberSaveable { mutableFloatStateOf(1f) }
+                    val barProgress by animateFloatAsState(
+                        targetValue = target,
+                        label = "Rate Limit",
+                        animationSpec =
+                            tween(
+                                durationMillis = progress.duration.inWholeMilliseconds.toInt(),
+                                easing = LinearEasing,
+                            ),
+                    )
+                    LaunchedEffect(Unit) { target = 0f }
+                    CircularProgressIndicator({ barProgress })
+                }
+
+                CheckProgress.Ready ->
+                    Icon(
+                        Icons.Default.Done,
+                        contentDescription = null,
+                    )
+            }
+        },
+        onClick = onCheck,
+        modifier = modifier.padding(end = PaddingTokens.Small),
+    )
 }

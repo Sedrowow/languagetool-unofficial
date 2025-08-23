@@ -4,7 +4,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import cz.lastaapps.languagetool.core.error.getMessage
 import cz.lastaapps.languagetool.ui.features.home.components.ActionChips
+import cz.lastaapps.languagetool.ui.features.home.components.ChecksFloatingButton
 import cz.lastaapps.languagetool.ui.features.home.components.ErrorSuggestionRow
 import cz.lastaapps.languagetool.ui.features.home.components.HomeBottomAppBar
 import cz.lastaapps.languagetool.ui.features.home.components.TextCorrectionField
@@ -30,7 +31,7 @@ internal fun HomeDest(
         remember { SnackbarHostState() },
 ) {
     val state by viewModel.flowState
-    var cursorPosition by remember { mutableStateOf(0) }
+    var cursorPosition by remember { mutableIntStateOf(0) }
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
 
@@ -45,13 +46,14 @@ internal fun HomeDest(
         }
     }
 
-    val textBlock: @Composable (Modifier) -> Unit = { localModifier ->
+    val textBlock: @Composable (Modifier, Boolean) -> Unit = { localModifier, keyboardOpen ->
         TextCorrectionField(
             progress = state.progress,
             matched = state.matched,
             onText = viewModel::onTextChanged,
             onCursor = { cursorPosition = it },
             charLimit = state.maxChars,
+            showSupportingText = !keyboardOpen,
             modifier = localModifier,
         )
     }
@@ -96,6 +98,12 @@ internal fun HomeDest(
             onAbout = toAbout,
         )
     }
+    val checksButton: @Composable () -> Unit = {
+        ChecksFloatingButton(
+            progress = state.progress,
+            onCheck = { viewModel.onCheckRequest() },
+        )
+    }
 
     HomeScreenScaffold(
         snackbarHostState = hostState,
@@ -103,6 +111,7 @@ internal fun HomeDest(
         actionChips = chipsBlock,
         errorSuggestions = errorSuggestions,
         appBar = appBarBlock,
+        checksButton = checksButton,
         modifier = modifier,
     )
 

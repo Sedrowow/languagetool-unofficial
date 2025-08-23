@@ -1,12 +1,17 @@
 package cz.lastaapps.languagetool.ui.features.home
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Badge
@@ -27,19 +32,29 @@ import cz.lastaapps.languagetool.ui.theme.PaddingTokens
 @Composable
 fun HomeScreenScaffold(
     snackbarHostState: SnackbarHostState,
-    text: @Composable (Modifier) -> Unit,
+    text: @Composable (Modifier, keyboardOpen: Boolean) -> Unit,
     errorSuggestions: @Composable () -> Unit,
     actionChips: @Composable () -> Unit,
     appBar: @Composable () -> Unit,
+    checksButton: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     keyboardOpen: Boolean = WindowInsets.isImeVisible,
 ) {
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.imePadding(),
         snackbarHost = {
             SnackbarHost(snackbarHostState)
         },
-        bottomBar = appBar,
+        floatingActionButton = {
+            if (keyboardOpen) {
+                checksButton()
+            }
+        },
+        bottomBar = {
+            if (!keyboardOpen) {
+                appBar()
+            }
+        },
     ) { paddingValues ->
         Column(
             modifier =
@@ -50,20 +65,26 @@ fun HomeScreenScaffold(
             verticalArrangement = Arrangement.spacedBy(PaddingTokens.Medium),
         ) {
             Title(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                isSmall = keyboardOpen,
+                modifier =
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .animateContentSize(),
+                    isSmall = keyboardOpen,
             )
 
             text(
                 Modifier
                     .weight(1f)
                     .fillMaxWidth(),
+                keyboardOpen,
             )
 
             errorSuggestions()
 
             if (!keyboardOpen) {
                 actionChips()
+            } else {
+                Spacer(Modifier.height(PaddingTokens.MidSmall))
             }
         }
     }
@@ -74,10 +95,15 @@ fun HomeScreenScaffold(
 private fun Title(
     isSmall: Boolean,
     modifier: Modifier = Modifier,
-) {
+) = Box(modifier) {
+    // Remove the title when the keyboard is open
+    if (isSmall) {
+        return
+    }
+
     if (!isSmall) {
         Column(
-            modifier = modifier,
+            modifier = Modifier,
             horizontalAlignment = Alignment.End,
         ) {
             Text(
@@ -99,13 +125,13 @@ private fun Title(
         }
     } else {
         Row(
-            modifier = modifier,
+            modifier = Modifier,
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(PaddingTokens.MidSmall),
         ) {
             Text(
                 text = stringResource(id = R.string.title_app_name),
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleMedium,
             )
 
             Badge {

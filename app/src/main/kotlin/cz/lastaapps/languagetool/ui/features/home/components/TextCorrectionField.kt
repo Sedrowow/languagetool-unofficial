@@ -49,6 +49,7 @@ internal fun TextCorrectionField(
     onText: (String) -> Unit,
     onCursor: (Int) -> Unit,
     charLimit: Int,
+    showSupportingText: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val value = matched.toAnnotatedString()
@@ -77,7 +78,7 @@ internal fun TextCorrectionField(
     // support text was not working properly
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(PaddingTokens.Smaller),
+        verticalArrangement = Arrangement.spacedBy(PaddingTokens.Tiny),
     ) {
         TextCorrectionField(
             text = textFieldValue,
@@ -100,13 +101,15 @@ internal fun TextCorrectionField(
                     .fillMaxWidth(),
         )
 
-        SupportingText(
-            text = textFieldValue,
-            charLimit = charLimit,
-            errors = matched.visibleErrors.size,
-            isClean = !matched.isTouched,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        if (showSupportingText) {
+            SupportingText(
+                text = textFieldValue,
+                charLimit = charLimit,
+                errors = matched.visibleErrors.size,
+                isClean = !matched.isTouched,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 
@@ -138,7 +141,6 @@ internal fun TextCorrectionField(
         placeholder = {
             Text(text = stringResource(id = R.string.placeholder_enter_text))
         },
-        supportingText = {},
         shape = MaterialTheme.shapes.extraLarge,
         colors =
             TextFieldDefaults.colors(
