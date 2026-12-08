@@ -39,7 +39,7 @@ internal fun SpellcheckDialog(
 
         Button(
             onClick = {
-                context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                context.startActivity(Intent(Settings.ACTION_TEXT_SERVICES_SETTINGS))
             },
         ) {
             Text(stringResource(id = R.string.button_open_settings))
