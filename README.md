@@ -1,4 +1,4 @@
-# LanguageTool Unofficial (WIP)
+# LanguageTool Unofficial (WIPs)
 
 This unofficial Android app provides you with option to interact with
 [LanguageTool](https://languagetool.org/) API
