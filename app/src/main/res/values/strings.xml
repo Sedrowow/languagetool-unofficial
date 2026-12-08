@@ -36,8 +36,9 @@
     </string>
 
     <string name="spellcheck_title">Spellcheck</string>
+    <string name="spellchecker_name">LanguageTool Unofficial</string>
     <string name="spellcheck_description">
-        This app also supports the system spellchecker (don\'t get confused with autocorrection).
+        This app can check spelling system-wide using the Android spellchecker (don\'t get confused with autocorrection).
 \n
         To enable the spellchecker, open your settings and go to the section Language &amp; Input → Spellchecker. Select LanguageTool Unofficial as your default spellchecker.
 \n

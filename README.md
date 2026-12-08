@@ -2,9 +2,10 @@
 
 This unofficial Android app provides you with option to interact with
 [LanguageTool](https://languagetool.org/) API
-to check grammar in your texts.
-Currently, you can only check text you type in the app itself,
-support for system-wide spell check is planned.
+to check grammar in your texts. In addition to checking text in the app,
+it can provide spelling suggestions system-wide through Android's spellchecker.
+Enable it in Android's Language & Input → Spellchecker settings and select
+LanguageTool Unofficial as the default spellchecker.
 **This app is not on my priority list**, do not expect rapid (if even any) development.
 
 <img src="assets/LanguageTool.png" alt="App showcase" style="width:25%;"/>You wouldn't center a div.
